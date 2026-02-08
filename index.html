@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseTrack Pro | Smart Expense Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-container mt-5" id="auth-container">
+        <div class="text-center mb-4">
+            <h1 class="navbar-brand">ExpenseTrack<span class="text-danger">Pro</span></h1>
+            <p class="text-muted">Smart expense tracking with AI insights</p>
+        </div>
+        
+        <div class="mb-4">
+            <ul class="nav nav-tabs nav-justified" id="authTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="signin-tab" data-bs-toggle="tab" data-bs-target="#signin" type="button" role="tab">Sign In</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="signup-tab" data-bs-toggle="tab" data-bs-target="#signup" type="button" role="tab">Sign Up</button>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="tab-content" id="authTabsContent">
+            <div class="tab-pane fade show active" id="signin" role="tabpanel">
+                <form id="signin-form">
+                    <div class="mb-3">
+                        <label for="signin-email" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="signin-email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="signin-password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="signin-password" required>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Sign In</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="tab-pane fade" id="signup" role="tabpanel">
+                <form id="signup-form">
+                    <div class="mb-3">
+                        <label for="signup-name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="signup-name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="signup-email" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="signup-email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="signup-password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="signup-password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="signup-confirm-password" class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="signup-confirm-password" required>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <p class="text-muted">By signing up, you agree to receive expense reports via email</p>
+        </div>
+    </div>
+
+    <div class="main-container container-fluid px-0" id="main-container">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container">
+                <a class="navbar-brand" href="#">ExpenseTrack<span class="text-danger">Pro</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <div class="me-2 text-end">
+                                    <div id="user-name">User Name</div>
+                                    <small id="user-email" class="text-muted">user@example.com</small>
+                                </div>
+                                <div class="position-relative">
+                                    <img id="user-avatar" src="" alt="Profile" class="user-avatar" onerror="this.src=''">
+                                    <span class="notification-badge" id="email-notification-badge">1</span>
+                                </div>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#profileModal"><i class="fas fa-user-edit me-2"></i>Edit Profile</a></li>
+                                <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#notificationModal"><i class="fas fa-envelope me-2"></i>Email Notifications</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="#" id="logout-btn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container mt-4">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span>Add New Expense</span>
+                            <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#aiModal">
+                                <i class="fas fa-robot me-1"></i> Ask Gemini AI
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <form id="expense-form">
+                                <div class="row">
+                                    <div class="col-md-5 mb-3">
+                                        <label for="expense-name" class="form-label">Expense Name</label>
+                                        <input type="text" class="form-control" id="expense-name" placeholder="e.g., Grocery shopping" required>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="expense-amount" class="form-label">Amount ($)</label>
+                                        <input type="number" class="form-control" id="expense-amount" min="0" step="0.01" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="expense-category" class="form-label">Category</label>
+                                        <select class="form-select" id="expense-category" required>
+                                            <option value="Food">Food & Dining</option>
+                                            <option value="Transport">Transportation</option>
+                                            <option value="Shopping">Shopping</option>
+                                            <option value="Bills">Bills & Utilities</option>
+                                            <option value="Entertainment">Entertainment</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-8 mb-3">
+                                        <label for="expense-date" class="form-label">Date</label>
+                                        <input type="date" class="form-control" id="expense-date" required>
+                                    </div>
+                                    <div class="col-md-4 d-flex align-items-end mb-3">
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            <i class="fas fa-plus-circle me-1"></i> Add Expense
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Recent Expenses</div>
+                        <div class="card-body">
+                            <div class="loading-spinner" id="expenses-loading">
+                                <div class="spinner"></div>
+                                <p class="mt-2">Loading expenses...</p>
+                            </div>
+                            <div id="expenses-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card mb-4">
+                        <div class="card-header">Expense Summary</div>
+                        <div class="card-body text-center">
+                            <h5 class="text-muted mb-3">Total Spent This Month</h5>
+                            <div class="total-amount" id="total-amount">$0.00</div>
+                            <div class="mt-3" id="category-breakdown"></div>
+                        </div>
+                    </div>
+
+                    <div class="ai-suggestion">
+                        <h5 class="mb-3"><i class="fas fa-lightbulb me-2"></i> Gemini AI Suggestion</h5>
+                        <div id="ai-suggestion-text">Based on your spending patterns, consider setting a weekly budget for food expenses to save up to 15% monthly.</div>
+                        <div class="text-end mt-3">
+                            <small><i class="fas fa-robot me-1"></i> Powered by Gemini AI</small>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Monthly Overview</div>
+                        <div class="card-body">
+                            <canvas id="expenseChart" height="250"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="email-notification" id="email-notification">
+        <div class="d-flex align-items-start">
+            <div class="me-3">
+                <i class="fas fa-envelope fa-2x text-primary"></i>
+            </div>
+            <div>
+                <h6 class="mb-1">Expense Report Sent!</h6>
+                <p class="mb-0 small" id="notification-text">Monthly expense report has been sent to your email.</p>
+            </div>
+            <button type="button" class="btn-close ms-auto" onclick="hideNotification()"></button>
+        </div>
+    </div>
+
+    <div class="modal fade" id="aiModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-robot me-2"></i> Gemini AI Assistant</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="ai-question" class="form-label">Ask for expense management advice</label>
+                        <textarea class="form-control" id="ai-question" rows="3" placeholder="e.g., How can I reduce my food expenses?"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="include-data">
+                            <label class="form-check-label" for="include-data">Include my expense data for personalized advice</label>
+                        </div>
+                    </div>
+                    <div class="gemini-loading" id="gemini-loading">
+                        <div class="spinner" style="width: 30px; height: 30px;"></div>
+                        <p class="mt-2">Gemini AI is thinking...</p>
+                    </div>
+                    <div id="ai-response" class="mt-3"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="ask-ai-btn">Ask Gemini AI</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="notificationModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-envelope me-2"></i> Email Notifications</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>We'll send your expense reports and insights to your registered email:</p>
+                    <div class="alert alert-info">
+                        <strong id="registered-email">user@example.com</strong>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Notification Frequency</label>
+                        <select class="form-select" id="notification-frequency">
+                            <option value="weekly">Weekly Summary</option>
+                            <option value="monthly" selected>Monthly Summary</option>
+                            <option value="none">No Notifications</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary w-100" id="send-report-btn">
+                        <i class="fas fa-paper-plane me-2"></i> Send Current Report Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="profileModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user-edit me-2"></i> Edit Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="profile-image-container position-relative mx-auto">
+                            <div id="profile-image-preview" class="profile-image-placeholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <img id="profile-image-display" class="profile-image" style="display: none;">
+                            <div class="profile-image-overlay">
+                                Click to change photo
+                            </div>
+                            <input type="file" id="profile-image-upload" class="profile-image-upload" accept="image/*">
+                            <button type="button" class="btn btn-success btn-sm profile-save-btn" id="save-profile-image">
+                                <i class="fas fa-save"></i> Save
+                            </button>
+                        </div>
+                        <small class="text-muted">Click on the profile picture to upload a new one</small>
+                    </div>
+                    
+                    <form id="profile-form">
+                        <div class="mb-3">
+                            <label for="profile-name" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="profile-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="profile-email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="profile-email" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="profile-phone" class="form-label">Phone Number (Optional)</label>
+                            <input type="tel" class="form-control" id="profile-phone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="profile-budget" class="form-label">Monthly Budget Goal ($)</label>
+                            <input type="number" class="form-control" id="profile-budget" min="0" step="0.01">
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
